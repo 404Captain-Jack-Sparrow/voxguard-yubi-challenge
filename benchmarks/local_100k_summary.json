@@ -1,0 +1,25 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "not reported by runtime",
+  "input_records": 100000,
+  "unique_valid_calls_evaluated": 100000,
+  "invalid_or_duplicate_records": 0,
+  "duplicate_records": 0,
+  "finding_count": 1887,
+  "findings_by_severity": {
+    "critical": 30,
+    "high": 1700,
+    "medium": 157
+  },
+  "findings_by_rule": {
+    "VG-001": 1473,
+    "VG-002": 15,
+    "VG-003": 15,
+    "VG-004": 157,
+    "VG-005": 219,
+    "VG-006": 8
+  },
+  "elapsed_seconds": 0.37026,
+  "records_per_second": 270080.14
+}
