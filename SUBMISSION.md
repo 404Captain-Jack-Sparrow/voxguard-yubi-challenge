@@ -26,7 +26,7 @@ The repository contains an earlier benchmark artifact: 100,000 generated calls, 
 
 **Candidate's fresh local run:** 100,000 generated calls; 100000 unique valid calls evaluated; 0 invalid or duplicate records; 1,887 findings (30 critical, 1,700 high, 157 medium); 0.347149 seconds; 288061.08 records/second. Environment: Python 3.11.1 on Windows, version 10.0.26300.9974; processor and hardware details not recorded. Reproduce from the repository root with 'py -m src.main --calls 100000 --output reports'. This run was approximately 6.2% faster than the earlier benchmark, but the environments differ, so this is an observed result rather than a controlled performance comparison.
 
-The candidate also inspected the generated report directory and the displayed contents of summary.json, the CSV header/first data rows, and the first five JSONL audit records. The summary values match the CLI output. A full-file cross-check of all audit and CSV records has not yet been performed. Raw earlier metrics remain in benchmarks/local_100k_summary.json.
+The candidate inspected the generated report directory and validated the complete generated files with a local Python consistency check: 100,000 JSONL audit records; 1,887 CSV findings; 1,887 total findings across the audit records; severity counts of 30 critical, 1,700 high, and 157 medium; and rule counts of VG-001: 1,473, VG-002: 15, VG-003: 15, VG-004: 157, VG-005: 219, and VG-006: 8. The report totals and severity/rule distributions match the summary and CLI output. Raw earlier metrics remain in benchmarks/local_100k_summary.json.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 In-memory processing and a set-based idempotency ledger simplify the 100,000-record batch and provide fast duplicate checks, at the cost of memory proportional to unique call IDs. At 10× scale, use streaming input, partitioned workers keyed by call ID, a durable unique constraint in a database, bounded queues, and incremental metric aggregation. Structured rules are transparent but cannot reliably infer every semantic violation from raw audio or ambiguous language.
@@ -40,7 +40,7 @@ In-memory processing and a set-based idempotency ledger simplify the 100,000-rec
 - The candidate cloned the public repository and ran the project locally using Python 3.11.1 on Windows.
 - All 12 discovered automated tests passed in 0.018 seconds.
 - The 100,000-call CLI evaluation completed successfully and generated audit.jsonl, findings.csv, and summary.json.
-- The candidate inspected the summary report and sample rows from the CSV and JSONL reports; full-file report consistency validation remains pending.
+- The candidate validated the complete audit and CSV reports against the summary using a Python consistency check; all record totals, finding totals, severity counts, and rule counts matched.
 - No AI-generated defect has been observed or reproduced, and no defect fix is claimed.
 - No manual code changes have been made by the candidate.
 
