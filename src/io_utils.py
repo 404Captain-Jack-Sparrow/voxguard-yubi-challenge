@@ -1,7 +1,7 @@
 """Input/output helpers for JSONL and report files."""
 import json
 from pathlib import Path
-from typing import Iterator
+from typing import Iterable, Iterator
 
 def read_jsonl(path: str | Path) -> Iterator[object]:
     with Path(path).open("r", encoding="utf-8") as handle:
@@ -13,9 +13,20 @@ def read_jsonl(path: str | Path) -> Iterator[object]:
             except json.JSONDecodeError as exc:
                 yield {"_malformed_line": line_number, "_parse_error": str(exc)}
 
-def write_reports(results, output_dir: str | Path, elapsed_seconds: float, input_count: int, duplicate_count: int) -> dict:
+def write_reports(
+    results: Iterable,
+    output_dir: str | Path,
+    elapsed_seconds: float,
+    input_count: int,
+    duplicate_count: int,
+) -> dict:
     import csv
     from collections import Counter
+
+    # The reports need two passes over the same results. Materialize one-shot
+    # iterables once so the audit and CSV outputs cannot silently diverge.
+    results = list(results)
+
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     severity_counts = Counter()
