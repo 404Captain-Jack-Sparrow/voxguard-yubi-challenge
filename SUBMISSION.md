@@ -4,7 +4,7 @@
 **College Name:** VIT Bhopal University  
 **Registration Number:** 23bsa10035  
 **GitHub Repository Link:** https://github.com/404Captain-Jack-Sparrow/voxguard-yubi-challenge  
-**Final Commit SHA:** To be filled after the repository upload is complete
+**Implementation Commit SHA:** `c379e640f5b2cf0a6c03ab316deff0f0b8bb7da8` (initial code and README upload; see the latest repository commit for subsequent submission-metadata updates)
 
 ## 1. Problem Definition
 The task is to continuously audit autonomous voice-agent activity at a stated scale of 100,000 daily calls and identify policy violations and safety breaches. VoxGuard accepts structured call-event records and evaluates each call against explicit, deterministic safety rules.
@@ -28,4 +28,18 @@ Local measured run: 100,000 generated calls; 100000 unique calls evaluated; 1887
 In-memory processing and a set-based idempotency ledger simplify the 100,000-record batch and provide fast duplicate checks, at the cost of memory proportional to unique call IDs. At 10× scale, use streaming input, partitioned workers keyed by call ID, a durable unique constraint in a database, bounded queues, and incremental metric aggregation. Structured rules are transparent but cannot reliably infer every semantic violation from raw audio or ambiguous language.
 
 ## 8. AI Assistance Audit Log
-AI development assistance: ChatGPT (GPT-6) was used to help draft architecture, implementation, tests, and documentation. The candidate must review and understand all generated code before submission. Record a concrete AI-generated defect encountered during local review, the failing test or reproduction, diagnosis, and correction here before submission. Do not claim a defect or fix that was not actually observed. Add any other tools used during development.
+**AI tool used:** ChatGPT only.
+
+**Areas assisted:** Architecture, implementation, tests, and documentation.
+
+**Candidate-reported development status at the time of this entry:**
+- The project has not yet been run locally.
+- The test suite has not yet been executed.
+- No AI-generated defect has been observed or reproduced.
+- No manual code changes have been made by the candidate.
+
+**Defect investigation:** Not performed yet. No defect, failing test, diagnosis, or correction is claimed. This part of the audit log remains pending until the candidate runs the project, reviews the generated code, and records any genuine issue found (or records that none was found after review).
+
+**Verification status:** Not run by the candidate. The benchmark values in Section 6 are the values already present in the repository's benchmark artifact; they are not represented here as a fresh run by the candidate.
+
+**Other development tools:** None reported.
