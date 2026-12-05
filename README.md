@@ -48,11 +48,19 @@ The included policy rules are illustrative engineering examples, not legal advic
 
 ## One-command run
 
+Linux/macOS:
+
 ```bash
 python -m src.main --calls 100000 --output reports
 ```
 
-This generates deterministic synthetic records and writes:
+Windows Command Prompt (use the Python launcher if `python` is not on PATH):
+
+```bat
+py -m src.main --calls 100000 --output reports
+```
+
+This generates deterministic records and writes:
 - `reports/summary.json`
 - `reports/findings.csv`
 - `reports/audit.jsonl`
@@ -63,7 +71,7 @@ To evaluate your own JSONL file (one JSON object per line):
 python -m src.main --input data/calls.jsonl --output reports
 ```
 
-Input record example:
+## Input record example
 
 ```json
 {
@@ -93,11 +101,18 @@ Optional pytest runner:
 python -m pytest -q
 ```
 
-## Docker
+## Docker build and run
+
+Build and run in one shell command from the repository root:
 
 ```bash
-docker build -t voxguard .
-docker run --rm -v "$PWD/reports:/app/reports" voxguard
+docker build -t voxguard . && docker run --rm -v "$(pwd)/reports:/app/reports" voxguard
+```
+
+On Windows PowerShell:
+
+```powershell
+docker build -t voxguard .; if ($LASTEXITCODE -eq 0) { docker run --rm -v "${PWD}/reports:/app/reports" voxguard }
 ```
 
 ## Reproducibility and benchmark
@@ -120,4 +135,4 @@ Synthetic records are generated from a fixed seed, so the same input size produc
 
 ## Submission freeze
 
-Fill the exact public repository URL and final commit SHA in `SUBMISSION.md` after the final push. Do not push after the coordinator's confirmed cutoff.
+Record the exact implementation/code-freeze commit SHA in `SUBMISSION.md`. Do not push after the coordinator's confirmed cutoff.
